@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "buildCommand": "echo 'Static + API ready'",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/app" }
+  ],
+  "functions": {
+    "api/app.js": {
+      "memory": 256,
+      "maxDuration": 10,
+      "includeFiles": "server/**"
+    }
+  }
+}

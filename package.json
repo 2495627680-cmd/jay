@@ -1,0 +1,14 @@
+{
+  "name": "ai-radio",
+  "version": "1.0.0",
+  "description": "AI 周杰伦音乐电台 - 深夜陪伴 FM",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cors": "^2.8.5"
+  }
+}

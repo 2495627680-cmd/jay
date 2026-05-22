@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🌙 AI 周杰伦音乐电台</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- 背景粒子 -->
+<div class="bg-particles" id="particles"></div>
+
+<!-- 主容器 -->
+<div class="app" id="app">
+
+  <!-- 头部 -->
+  <header class="header">
+    <div class="header-title">
+      <span class="logo">🌙</span>
+      <div>
+        <h1>深夜电台</h1>
+        <span class="subtitle">Jay Chou FM · AI 陪伴</span>
+      </div>
+    </div>
+    <div class="header-time" id="headerTime"></div>
+  </header>
+
+  <!-- 播放器 -->
+  <section class="player" id="player">
+    <div class="player-artwork" id="playerArtwork">
+      <div class="artwork-inner"></div>
+    </div>
+    <div class="player-info">
+      <div class="song-name" id="songName">未在播放</div>
+      <div class="song-artist" id="songArtist">等待点歌</div>
+    </div>
+    <div class="player-progress">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-time">
+        <span id="currentTime">00:00</span>
+        <span id="totalTime">00:00</span>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button class="ctrl-btn" id="btnPrev" title="上一首">⏮</button>
+      <button class="ctrl-btn ctrl-play" id="btnPlay" title="播放/暂停">▶</button>
+      <button class="ctrl-btn" id="btnNext" title="下一首">⏭</button>
+      <button class="ctrl-btn" id="btnAuto" title="自动连播">🔁</button>
+    </div>
+  </section>
+
+  <!-- AI DJ 串场 -->
+  <section class="dj-section" id="djSection">
+    <div class="dj-label">🤖 AI DJ</div>
+    <div class="dj-script" id="djScript">
+      欢迎来到周杰伦深夜电台，我是你的AI DJ。点一首歌，让我陪你度过这个夜晚。
+    </div>
+    <button class="dj-speak-btn" id="btnDjSpeak" title="语音播报">🔊 播放</button>
+  </section>
+
+  <!-- 心情快捷选歌 -->
+  <section class="mood-bar">
+    <span class="mood-label">心情选歌</span>
+    <button class="mood-btn" data-mood="深夜">🌃 深夜</button>
+    <button class="mood-btn" data-mood="emo">💧 Emo</button>
+    <button class="mood-btn" data-mood="开心">😊 开心</button>
+    <button class="mood-btn" data-mood="下雨">🌧 下雨</button>
+    <button class="mood-btn" data-mood="怀念">💭 怀念</button>
+    <button class="mood-btn" data-mood="累了">😴 累了</button>
+  </section>
+
+  <!-- 双栏布局 -->
+  <div class="main-grid">
+
+    <!-- 左侧：搜索 + 歌单 + 队列 -->
+    <div class="panel panel-left">
+      <!-- 搜索 -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索周杰伦的歌...">
+        <button id="btnSearch">🔍</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+
+      <!-- 标签切换 -->
+      <div class="tabs">
+        <button class="tab active" data-tab="queue">📋 播放队列</button>
+        <button class="tab" data-tab="playlist">🎵 全部歌单</button>
+      </div>
+
+      <!-- 播放队列 -->
+      <div class="tab-content active" id="tabQueue">
+        <ul class="song-list" id="queueList"></ul>
+      </div>
+
+      <!-- 全部歌单 -->
+      <div class="tab-content" id="tabPlaylist">
+        <ul class="song-list" id="playlistList"></ul>
+      </div>
+    </div>
+
+    <!-- 右侧：AI 聊天 -->
+    <div class="panel panel-right">
+      <div class="chat-header">💬 AI 聊天</div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg ai">
+          <span>嗨，我是你的电台AI助手。想聊什么？周杰伦的歌、心情、回忆，都可以。</span>
+        </div>
+      </div>
+      <div class="chat-input-box">
+        <input type="text" id="chatInput" placeholder="和AI聊聊...">
+        <button id="btnChat">发送</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 隐藏的 audio 元素 -->
+<audio id="audio" preload="none"></audio>
+
+<script src="/js/player.js"></script>
+<script src="/js/queue.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

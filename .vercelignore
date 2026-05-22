@@ -1,0 +1,9 @@
+# 本地开发文件，不部署到 Vercel
+music/
+cache/
+node_modules/
+.env
+client/
+server/index.js
+
+# Vercel 会用 api/ 和 public/ 目录
